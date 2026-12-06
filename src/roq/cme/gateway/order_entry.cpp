@@ -415,38 +415,30 @@ void OrderEntry::operator()(Trace<server::oms::Batch> const &) {
   throw server::oms::NotSupported{"not supported"sv};
 }
 
-void OrderEntry::operator()(
-    Trace<CreateOrder> const &event, server::oms::Order const &order, server::oms::RefData const &, std::string_view const &request_id) {
+void OrderEntry::operator()(Trace<server::oms::Create> const &event) {
   if (!ready()) [[unlikely]] {
     throw server::oms::NotReady{"not ready"sv};
   }
-  auto &[trace_info, create_order] = event;
+  auto &[trace_info, create] = event;
+  auto &[order, ref_data, create_order, request_id] = create;
   send_new_order_single(create_order, order, request_id);
 }
 
-void OrderEntry::operator()(
-    Trace<ModifyOrder> const &event,
-    server::oms::Order const &order,
-    server::oms::RefData const &,
-    [[maybe_unused]] std::string_view const &request_id,
-    [[maybe_unused]] std::string_view const &previous_request_id) {
+void OrderEntry::operator()(Trace<server::oms::Modify> const &event) {
   if (!ready()) [[unlikely]] {
     throw server::oms::NotReady{"not ready"sv};
   }
-  auto &[trace_info, modify_order] = event;
+  auto &[trace_info, modify] = event;
+  auto &[order, ref_data, modify_order, request_id, previous_request_id] = modify;
   send_order_cancel_replace_request(modify_order, order);
 }
 
-void OrderEntry::operator()(
-    Trace<CancelOrder> const &event,
-    server::oms::Order const &order,
-    server::oms::RefData const &,
-    [[maybe_unused]] std::string_view const &request_id,
-    [[maybe_unused]] std::string_view const &previous_request_id) {
+void OrderEntry::operator()(Trace<server::oms::Cancel> const &event) {
   if (!ready()) [[unlikely]] {
     throw server::oms::NotReady{"not ready"sv};
   }
-  auto &[trace_info, cancel_order] = event;
+  auto &[trace_info, cancel] = event;
+  auto &[order, ref_data, cancel_order, request_id, previous_request_id] = cancel;
   send_order_cancel_request(cancel_order, order);
 }
 
