@@ -442,11 +442,12 @@ void OrderEntry::operator()(Trace<server::oms::Cancel> const &event) {
   send_order_cancel_request(cancel_order, order);
 }
 
-void OrderEntry::operator()(Trace<CancelAllOrders> const &event, std::string_view const &request_id) {
+void OrderEntry::operator()(Trace<server::oms::CancelAll> const &event) {
   if (!ready()) [[unlikely]] {
     throw server::oms::NotReady{"not ready"sv};
   }
-  auto &[trace_info, cancel_all_orders] = event;
+  auto &[trace_info, cancel_all] = event;
+  auto &[cancel_all_orders, request_id] = cancel_all;
   auto send_ack = [&]() {
     auto cancel_all_orders_ack = CancelAllOrdersAck{
         .stream_id = stream_id,
