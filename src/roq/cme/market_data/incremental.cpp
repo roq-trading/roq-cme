@@ -927,9 +927,9 @@ void Incremental::dispatch_market_by_price(
     };
     if (is_snapshot) {
       auto force = true;
-      sequencer(bids, asks, exchange_sequence, force, publish_snapshot, request_snapshot);
+      sequencer(trace_info, bids, asks, exchange_sequence, force, publish_snapshot, request_snapshot);
     } else {
-      sequencer(bids, asks, exchange_sequence, exchange_sequence, last_exchange_sequence, publish_update, publish_snapshot, request_snapshot);
+      sequencer(trace_info, bids, asks, exchange_sequence, exchange_sequence, last_exchange_sequence, publish_update, publish_snapshot, request_snapshot);
     }
   } catch (BadState &) {
     log::warn(
@@ -1031,9 +1031,9 @@ void Incremental::dispatch_market_by_order(
         is_snapshot);
     if (is_snapshot) {
       auto force = true;
-      sequencer(orders, exchange_sequence, force, publish_snapshot, request_snapshot);
+      sequencer(trace_info, orders, exchange_sequence, force, publish_snapshot, request_snapshot);
     } else {
-      sequencer(orders, exchange_sequence, exchange_sequence, last_exchange_sequence, publish_update, publish_snapshot, request_snapshot);
+      sequencer(trace_info, orders, exchange_sequence, exchange_sequence, last_exchange_sequence, publish_update, publish_snapshot, request_snapshot);
     }
   } catch (BadState &) {
     log::warn(

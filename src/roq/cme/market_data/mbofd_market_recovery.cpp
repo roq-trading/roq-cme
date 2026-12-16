@@ -269,7 +269,7 @@ void MBOFDMarketRecovery::operator()(Trace<::cme::sbe::mdp::SnapshotFullRefreshO
                   security.mbo.resubscribe,
                   last_msg_seq_num_processed,
                   channel_.sequence.last_sequence_number);
-              sequencer(orders, last_msg_seq_num_processed, force, publish_snapshot, request_snapshot);
+              sequencer(trace_info, orders, last_msg_seq_num_processed, force, publish_snapshot, request_snapshot);
             } catch (BadState &) {
               log::warn(
                   R"(RESUBSCRIBE MBO exchange="{}", symbol="{}", security_id={}, exchange_sequence={}, security_id={})"sv,

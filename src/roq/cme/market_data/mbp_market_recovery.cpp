@@ -384,7 +384,7 @@ void MBPMarketRecovery::dispatch_market_by_price(
         security.mbp.resubscribe,
         exchange_sequence,
         channel_.sequence.last_sequence_number);
-    sequencer(bids, asks, exchange_sequence, force, publish_snapshot, request_snapshot);
+    sequencer(trace_info, bids, asks, exchange_sequence, force, publish_snapshot, request_snapshot);
   } catch (BadState &) {
     log::warn(
         R"(RESUBSCRIBE MBP exchange="{}", symbol="{}", security_id={}, exchange_sequence={})"sv,

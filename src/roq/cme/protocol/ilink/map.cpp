@@ -139,6 +139,11 @@ constexpr Helper<cme::sbe::ilink::OrderTypeReq::Value>::operator std::optional<r
     case Limit:
       return roq::OrderType::LIMIT;
     case MarketWithLeftoverAsLimit:
+      return roq::OrderType::UNDEFINED;
+    case StopwithProtection:
+      return roq::OrderType::UNDEFINED;
+    case StopLimit:
+      return roq::OrderType::UNDEFINED;
     case NULL_VALUE:
       return roq::OrderType::UNDEFINED;
   }
